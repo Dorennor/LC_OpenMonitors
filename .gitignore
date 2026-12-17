@@ -1,0 +1,5 @@
+
+# local V81 build
+_build/bin/
+_build/obj/
+release/

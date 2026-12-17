@@ -1,3 +1,9 @@
+# 1.1.2 (unofficial V81 fix)
+
+- Fixed for game version `v81`: `DunGen.CoroutineHelper` was removed from the game, so the `Life Support` monitors threw `TypeLoadException` on player connect, damage and death. Coroutines now run on the monitor / `StartOfRound`.
+- Navigation monitor shows the week name on challenge-moon saves, like the game does.
+- Built against the V81 game assemblies.
+
 # 1.1.1
 
 - Corrected logic for color parsing

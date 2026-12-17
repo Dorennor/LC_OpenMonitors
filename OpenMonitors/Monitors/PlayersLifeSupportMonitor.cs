@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.Linq;
 using System.Text;
-using DunGen;
+
 using TMPro;
 using UnityEngine;
 using static OpenMonitors.Plugin;
@@ -30,7 +30,7 @@ public class PlayersLifeSupportMonitor : MonoBehaviour
     {
         ModLogger.LogDebug($"{name} -> UpdateMonitor()");
         if (Config.HidePlayersLifeSupport.Value) return;
-        CoroutineHelper.Instance.StartCoroutine(UpdateMonitorCoroutine());
+        StartCoroutine(UpdateMonitorCoroutine());
     }
 
     private IEnumerator UpdateMonitorCoroutine()

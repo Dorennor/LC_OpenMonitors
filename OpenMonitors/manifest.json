@@ -1,6 +1,6 @@
 {
   "name": "OpenMonitors",
-  "version_number": "1.1.1",
+  "version_number": "1.1.2",
   "website_url": "https://github.com/julian-perge/LC_OpenMonitors/tree/main/OpenMonitors",
   "description": "An open source variation of CorporateRestructure, with additional features and improvements.",
   "author": "JulianMods",
@@ -8,6 +8,6 @@
     "d-rafferty"
   ],
   "dependencies": [
-    "BepInEx-BepInExPack-5.4.2100"
+    "BepInEx-BepInExPack-5.4.2305"
   ]
 }

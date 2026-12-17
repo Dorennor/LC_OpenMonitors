@@ -1,5 +1,5 @@
 ﻿using System.Collections;
-using DunGen;
+
 using HarmonyLib;
 using OpenMonitors.Monitors;
 using Unity.Netcode;
@@ -15,7 +15,7 @@ public class PlayerControllerB
     [HarmonyPatch(nameof(GameNetcodeStuff.PlayerControllerB.ConnectClientToPlayerObject))]
     private static void OnPlayerConnect()
     {
-        CoroutineHelper.Instance.StartCoroutine(WaitOnPlayerConnectForMonitorsToBeCreated());
+        global::StartOfRound.Instance.StartCoroutine(WaitOnPlayerConnectForMonitorsToBeCreated());
     }
 
     private static IEnumerator WaitOnPlayerConnectForMonitorsToBeCreated()

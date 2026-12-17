@@ -110,10 +110,18 @@ public class StartOfRound
 
     [HarmonyPostfix]
     [HarmonyPatch(nameof(global::StartOfRound.SetMapScreenInfoToCurrentLevel))]
-    // ReSharper disable twice InconsistentNaming
-    private static void ColorWeather(ref TextMeshProUGUI ___screenLevelDescription, ref SelectableLevel ___currentLevel)
+    // ReSharper disable InconsistentNaming
+    private static void ColorWeather(
+        ref TextMeshProUGUI ___screenLevelDescription,
+        ref SelectableLevel ___currentLevel,
+        bool ___isChallengeFile
+    )
     {
-        var builder = new StringBuilder("Orbiting: ").AppendLine(___currentLevel.PlanetName);
+        // V81: on a challenge-moon save the game shows the week name instead of the planet name.
+        var orbiting = ___isChallengeFile
+            ? GameNetworkManager.Instance.GetNameForWeekNumber()
+            : ___currentLevel.PlanetName;
+        var builder = new StringBuilder("Orbiting: ").AppendLine(orbiting);
 
         if (!Config.HideWeather.Value)
         {
